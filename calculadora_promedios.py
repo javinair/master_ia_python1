@@ -75,7 +75,7 @@ def determinar_estado(calificaciones, umbral):
 
 def calcular_promedio(calificaciones):
     if len(calificaciones) == 0:
-        return f"No hay calificaciones para calcular el promedio."
+        return 0.0
     return sum(calificaciones) / len(calificaciones)
 
 
