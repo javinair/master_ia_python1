@@ -5,13 +5,14 @@ Javier Navarro
 
 UMBRAL = 5.0
 
-lista_nombres_materias = []
-lista_calificaciones_materias = []
 
-
-def mostrar_resultados(promedio, indice_maximo, indice_minimo, lista_aprobadas, lista_reprobadas):
+def mostrar_resultados(lista_nombres_materias, lista_calificaciones_materias, promedio, indice_maximo, indice_minimo, lista_aprobadas, lista_reprobadas):
     """Muestra los resultados del análisis de calificaciones.
 
+    :param lista_nombres_materias: Lista de nombres de las materias.
+    :type lista_nombres_materias: list[str]
+    :param lista_calificaciones_materias: Lista de calificaciones de las materias.
+    :type lista_calificaciones_materias: list[float]
     :param promedio: Promedio de las calificaciones.
     :type promedio: float
     :param indice_maximo: Índice de la calificación más alta.
@@ -64,17 +65,17 @@ def determinar_estado(calificaciones, umbral):
     """
     _lista_aprobadas = []
     _lista_reprobadas = []
-    for calificacion in calificaciones:
+    for indice, calificacion in enumerate(calificaciones):
         if calificacion >= umbral:
-            _lista_aprobadas.append(calificaciones.index(calificacion))
+            _lista_aprobadas.append(indice)
         else:
-            _lista_reprobadas.append(calificaciones.index(calificacion))
+            _lista_reprobadas.append(indice)
     return _lista_aprobadas, _lista_reprobadas
 
 
 def calcular_promedio(calificaciones):
     if len(calificaciones) == 0:
-        return 0
+        return f"No hay calificaciones para calcular el promedio."
     return sum(calificaciones) / len(calificaciones)
 
 
@@ -102,24 +103,27 @@ def ingresar_calificacion_materia():
 
 
 def ingresar_calificaciones():
+    _lista_nombres_materias = []
+    _lista_calificaciones_materias = []
+
     while True:
         nombre_materia = ingresar_nombre_materia()
         if nombre_materia.lower() == "salir":
-            return
-        lista_nombres_materias.append(nombre_materia)
-        lista_calificaciones_materias.append(ingresar_calificacion_materia())
-
+            return _lista_nombres_materias, _lista_calificaciones_materias
+        _lista_nombres_materias.append(nombre_materia)
+        _lista_calificaciones_materias.append(ingresar_calificacion_materia())
+    
 
 def main():
     print("Calculadora de promedios de calificaciones de las materias. Escribe 'salir' como nombre de materia para finalizar.")
-    ingresar_calificaciones()
-    if len(lista_calificaciones_materias) <= 0:
+    lista_materias, lista_calificaciones = ingresar_calificaciones()
+    if len(lista_materias) <= 0:
         return
     
-    promedio = calcular_promedio(lista_calificaciones_materias)
-    indice_maximo, indice_minimo = encontrar_extremos(lista_calificaciones_materias)
-    lista_aprobadas, lista_reprobadas = determinar_estado(lista_calificaciones_materias, UMBRAL)
-    mostrar_resultados(promedio, indice_maximo, indice_minimo, lista_aprobadas, lista_reprobadas)
+    promedio = calcular_promedio(lista_calificaciones)
+    indice_maximo, indice_minimo = encontrar_extremos(lista_calificaciones)
+    lista_aprobadas, lista_reprobadas = determinar_estado(lista_calificaciones, UMBRAL)
+    mostrar_resultados(lista_materias, lista_calificaciones, promedio, indice_maximo, indice_minimo, lista_aprobadas, lista_reprobadas)
 
 
 if __name__ == "__main__":
